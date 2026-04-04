@@ -1,0 +1,49 @@
+# IDE and Editors
+.history/
+.idea/
+*.swp
+*.swo
+.cursor/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Docker / DevContainer
+.devcontainer/local-features/
+.devcontainer/*.local/
+docker-info.txt
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+*.tmp
+
+# Project Specific
+# LiteLLM
+litellm_proxy_config.yaml.local
+# Model weights / caches (if stored in project)
+models/
+.model_cache/
+
+# Backup
+_*/
+_*

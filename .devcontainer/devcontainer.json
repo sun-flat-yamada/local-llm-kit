@@ -1,0 +1,54 @@
+// ------------------------------------------------------------------------------
+// Purpose:
+//  Define the VS Code DevContainer development environment settings.
+//
+// Role:
+//  Manage container features, extensions, port forwarding, and lifecycle
+//  scripts.
+//
+// Implementation:
+//  Uses docker-compose.yml for service orchestration and
+//  DevContainer Features for automated tool installation.
+// ------------------------------------------------------------------------------
+{
+  "name": "local-llm-kit",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "dev-env",
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "upgradePackages": true
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12",
+      "installTools": true,
+      "optimize": true
+    }
+  },
+  "remoteEnv": {
+    "NVIDIA_API_KEY": "${localEnv:NVIDIA_API_KEY}"
+  },
+  "forwardPorts": [11434, 11435, 8888],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-azuretools.vscode-docker",
+        "github.copilot-chat"
+      ],
+      "settings": {
+        "github.copilot.advanced": {
+          "debug.overrideProxyUrl": "http://litellm_proxy:11435",
+          "debug.chatOverrideProxyUrl": "http://litellm_proxy:11435"
+        }
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "initializeCommand": "bash ./scripts/host/check-gpu.sh",
+  "postCreateCommand": "pip3 install --no-cache-dir jupyterlab langchain langchain-nvidia-ai-endpoints langchain-community langchain-openai pydantic",
+  "postStartCommand": "bash /workspace/scripts/setup-model.sh"
+}

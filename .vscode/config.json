@@ -1,0 +1,11 @@
+{
+  "models": [
+    {
+      "title": "local-llm-kit",
+      "model": "qwen3.5:0.8b",
+      "apiBase": "http://localhost:11435/v1",
+      "apiKey": "sk-local-dummy-key",
+      "provider": "openai"
+    }
+  ]
+}

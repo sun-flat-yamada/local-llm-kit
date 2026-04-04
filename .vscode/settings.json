@@ -1,0 +1,16 @@
+{
+  "github.copilot.chat.byok.ollamaEndpoint" : "http://localhost:11434"
+, "github.copilot.chat.customOAIModels" :
+  [
+    {
+      "endpoint" : "http://localhost:11435/v1"
+    , "apiKey"   : "sk-local-dummy-key"
+    , "models"   :
+      [
+        "qwen3.5:latest"
+      , "qwen3.5:0.8b"
+      , "phi4:latest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+model_list:
+  # 1. Local Default Alias (Ollama Qwen3.5 fallback)
+  - model_name: qwen3.5:0.8b
+    litellm_params:
+      model: ollama/qwen3.5:0.8b
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: qwen3.5:latest
+    litellm_params:
+      model: ollama/qwen3.5:latest
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: gpt-3.5-turbo
+    litellm_params:
+      model: ollama/default-model
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: gpt-3.5-turbo-0125
+    litellm_params:
+      model: ollama/default-model
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: gpt-4
+    litellm_params:
+      model: ollama/default-model
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: gpt-4o
+    litellm_params:
+      model: ollama/default-model
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+  - model_name: gpt-4o-mini # Added for mini model compatibility
+    litellm_params:
+      model: ollama/default-model
+      api_base: http://ollama:11434
+      options:
+        num_ctx: 32768
+
+  # 2. Local Embedding Routing (RAG support)
+  - model_name: text-embedding-3-small
+    litellm_params:
+      model: ollama/mxbai-embed-large
+      api_base: http://ollama:11434
+
+  # 3. NVIDIA NIM Cloud Fallback Routing (Generative AI Examples integration)
+  # Routes nvidia/* prefixed models to NGC endpoints.
+  # Requires NVIDIA_API_KEY environment variable.
+  - model_name: "nvidia/*"
+    litellm_params:
+      model: "nvidia_nim/*"
+      api_key: "os.environ/NVIDIA_API_KEY"
+
+general_settings:
+  # NemoClaw can use this dummy key to authenticate, avoiding local restrictions
+  master_key: sk-local-dummy-key

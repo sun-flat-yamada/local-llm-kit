@@ -1,0 +1,22 @@
+{
+  "description": "VRAM判定を用いた 'auto' エイリアスのルックアップテーブル",
+  "thresholds": [
+    {
+      "min_vram_gb": 24,
+      "model": "qwen3.5:27b"
+    },
+    {
+      "min_vram_gb": 12,
+      "model": "qwen3.5:14b"
+    },
+    {
+      "min_vram_gb": 6,
+      "model": "qwen3.5:4b"
+    },
+    {
+      "min_vram_gb": 0,
+      "model": "qwen3.5:2b"
+    }
+  ],
+  "cpu_fallback": "qwen3.5:0.8b"
+}

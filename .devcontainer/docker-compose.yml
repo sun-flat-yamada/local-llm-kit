@@ -1,0 +1,77 @@
+# ------------------------------------------------------------------------------
+# Purpose:
+#   Orchestrate multiple containers (DevEnv, Ollama, LiteLLM) for
+#   local LLM execution.
+#
+# Role:
+#   Manage service dependencies, GPU resource allocation, network
+#   configuration, and persistent data.
+#
+# Implementation:
+#   Uses Docker Compose Specification with NVIDIA GPU reservations
+#   (deploy.resources) for each container.
+# ------------------------------------------------------------------------------
+
+services:
+  dev-env:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspace:cached
+    environment:
+      - OLLAMA_HOST=ollama
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    depends_on:
+      - ollama
+      - litellm_proxy
+    # GPU Access for VRAM Detection & Acceleration
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  ollama:
+    image: ollama/ollama:latest
+    init: true # Prevents zombie processes
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      # Debug Mode
+      - OLLAMA_DEBUG=1
+      # Performance Tuning for 11GB VRAM
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_CONTEXT_LENGTH=32768
+      - OLLAMA_FLASH_ATTENTION=1
+    # GPU Access
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  litellm_proxy:
+    image: ghcr.io/berriai/litellm:main-latest
+    init: true
+    restart: unless-stopped
+    ports:
+      - "11435:11435" # Mapped to an LLM-specific dedicated port range to avoid web-dev collisions
+    volumes:
+      - ../litellm/config.yaml:/app/config.yaml
+    # If you want to debug mode, add `--debug` flag
+    # command: [ "--config", "/app/config.yaml", "--port", "11435" ]
+    command: [ "--config", "/app/config.yaml", "--port", "11435", "--debug" ]
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_data:
