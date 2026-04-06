@@ -274,6 +274,7 @@ export NEMOCLAW_MODEL="gpt-4o" # LiteLLMによりローカルのQwen3.5環境へ
 | `OLLAMA_MAX_LOADED_MODELS=1`  | 常に 1 つのモデルのみを VRAM に保持し、不要なモデルスワップを防止します。       |
 | `OLLAMA_CONTEXT_LENGTH=32768` | コンテナ全体のデフォルトコンテキスト長を強制的に引き上げます。                  |
 | `OLLAMA_FLASH_ATTENTION=1`    | Flash Attention を有効化し、長いコンテキストでの推論を高速化します。            |
+| `OLLAMA_KV_CACHE_TYPE=q8_0`   | KV-Cache を 8-bit 量子化し、精度を維持しつつ VRAM 消費を大幅に抑制します。     |
 
 ### 3. ログによる問題の特定
 
