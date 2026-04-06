@@ -273,6 +273,7 @@ Loading multiple models simultaneously or allowing parallel requests may exhaust
 | `OLLAMA_MAX_LOADED_MODELS=1`  | Always keeps only one model in VRAM to prevent unnecessary model swapping.     |
 | `OLLAMA_CONTEXT_LENGTH=32768` | Forces an increased default context length for the entire container.           |
 | `OLLAMA_FLASH_ATTENTION=1`    | Enables Flash Attention to speed up inference with long contexts.              |
+| `OLLAMA_KV_CACHE_TYPE=q8_0`   | Uses 8-bit KV-cache quantization to significantly reduce VRAM while keeping precision. |
 
 ### 3. Identifying Issues via Logs
 
